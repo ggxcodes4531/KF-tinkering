@@ -4,6 +4,42 @@ from numpy import randn
 def noisyData(x0,  dx, count, noiseFactor):
   return[(x0 + dx*i *randn() noiseFactor for i in range(count))]
 measuringData = noisyData(0,1,30,1)
-data = g_h_filter(data = measuremtns, x0 = 0. dx = 1., g = .2, h = 0.02)
+#data = g_h_filter(data = measuremtns, x0 = 0. dx = 1., g = .2, h = 0.02)
 plot_g_h_results(measuremnts, data)
-  
+
+# test senerio 
+""" gen_data and g_h_filter to filter 100 data points that starts at 5, has a derivative of 2, a noise scaling factor of 10, and uses g=0.2 and h=0.02. Set your initial guess for x to be 100."""
+z = g_h_filter(data = measuremtns, x0 = 5 dx = 2, g = 0.2, h = 0.02)
+data = g_h_filter(data=zs, x0=100., dx=2., dt=1., g=0.2, h=0.02)
+plot_g_h_results(measurements=zs, filtered_data=data)
+##########################################################################################
+#adding acceleration 
+def gen_data(x0, dx, count, noise_factor, accel = 0.):
+    zs = []
+    for i in range(count): 
+        sz.append(x0 + accel *(i**2)/2 + dx*i + randn()*noise_factor)
+        # 
+        dx += accel 
+    return zs 
+    predictions = []
+    zs = gen_data(x0 = 10., dx=0., count=20, noise_factor = 0, accel =9.)
+    data = g_h_filter(data = zs, x0 = 10., dx= 0., g =0.2, h=0.02)
+    plot_g_h_results(mesurments=zs, filtered_data = data)
+    #########################################################################################
+    # practicing g varience: 
+    # your code here
+numpy.random.seed(100) # generates same noisy numbers when using 100 as input 
+zs = gen_data(x0 = 0, dx = 5., count = 50, noise_factor = 50) 
+data1 = g_h_filter(data = zs, g = 0.1, h= 0.01 )
+data2 = g_h_filter(data = zs, g = 0.4, h= 0.01 )
+data3 = g_h_filter(data = zs, g = 0.8, h= 0.01 )
+with book_plots.figsize(y=4):
+    book_plots.plot_measurements(zs, color='k')
+    book_plots.plot_filter(data1, label='g=0.1', marker='s', c='C0')
+    book_plots.plot_filter(data2, label='g=0.4', marker='v', c='C1')
+    book_plots.plot_filter(data3, label='g=0.8', c='C2')
+    plt.legend(loc=4) # bottom right 
+    # increaseing the g weight is balence between teh real noise and a filter 
+    # too much filtering and we ignore all the data itself 
+
+    
