@@ -1,0 +1,9 @@
+generating noisy data 
+import numpy 
+from numpy import randn
+def noisyData(x0,  dx, count, noiseFactor):
+  return[(x0 + dx*i *randn() noiseFactor for i in range(count))]
+measuringData = noisyData(0,1,30,1)
+data = g_h_filter(data = measuremtns, x0 = 0. dx = 1., g = .2, h = 0.02)
+plot_g_h_results(measuremnts, data)
+  
